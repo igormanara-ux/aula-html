@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Viagens</title>
+
+    <!-- fontes do Google Fonts: Inter (texto) e DM Serif Display (palavras em itálico) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- este site usa um css só dele, para não mudar as outras páginas -->
+    <link rel="stylesheet" href="viagens.css">
+</head>
+<body>
+
+    <!-- ========== TOPO COM FOTO GRANDE (hero) ========== -->
+    <header class="hero">
+        <nav class="menu">
+            <span class="logo">Explore Viagens</span>
+
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#destinos">Destinos</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#">Contato</a></li>
+            </ul>
+
+            <a href="#" class="entrar">
+                <span class="circulo">→</span> Entrar
+            </a>
+        </nav>
+
+        <div class="hero-texto">
+            <h1>
+                Viaje <em>sem limites.</em><br>
+                Descubra além do comum.
+            </h1>
+            <p>
+                Viagens pensadas do seu jeito — no seu ritmo, no seu caminho.
+                Cada experiência é pessoal, tranquila e totalmente sua.
+            </p>
+            <a href="#destinos" class="botao-branco">Monte sua viagem</a>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ========== DESTINOS (cards) ========== -->
+        <section id="destinos" class="destinos">
+            <span class="etiqueta">SUA JORNADA</span>
+            <h2>Descubra <em>nossos destinos mais</em> populares</h2>
+
+            <div class="cards">
+
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=500" alt="Paris">
+                    <div class="card-info">
+                        <div class="card-topo">
+                            <h3>Paris, França</h3>
+                            <span class="preco">R$ 4.500</span>
+                        </div>
+                        <p>Conheça a cidade do amor.</p>
+                        <div class="tags"><span>7 dias</span><span>Cultura</span></div>
+                        <button>Saiba mais</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=500" alt="Roma">
+                    <div class="card-info">
+                        <div class="card-topo">
+                            <h3>Roma, Itália</h3>
+                            <span class="preco">R$ 4.200</span>
+                        </div>
+                        <p>Explore a história e a cultura italiana.</p>
+                        <div class="tags"><span>6 dias</span><span>História</span></div>
+                        <button>Saiba mais</button>
+                    </div>
+                </div>
+
+                <!-- o card "destaque" fica maior, como no meio da referência -->
+                <div class="card destaque">
+                    <img src="https://images.unsplash.com/photo-1483729558449-99ef09a8c325?w=500" alt="Rio de Janeiro">
+                    <div class="card-info">
+                        <div class="card-topo">
+                            <h3>Rio de Janeiro, Brasil</h3>
+                            <span class="preco">R$ 1.500</span>
+                        </div>
+                        <p>Aproveite praias e paisagens incríveis.</p>
+                        <div class="tags"><span>5 dias</span><span>Praia</span></div>
+                        <button>Saiba mais</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=500" alt="Tóquio">
+                    <div class="card-info">
+                        <div class="card-topo">
+                            <h3>Tóquio, Japão</h3>
+                            <span class="preco">R$ 7.500</span>
+                        </div>
+                        <p>Conheça uma cultura surpreendente.</p>
+                        <div class="tags"><span>10 dias</span><span>Cultura</span></div>
+                        <button>Saiba mais</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1552074284-5e88ef1aef18?w=500" alt="Cancún">
+                    <div class="card-info">
+                        <div class="card-topo">
+                            <h3>Cancún, México</h3>
+                            <span class="preco">R$ 3.800</span>
+                        </div>
+                        <p>Relaxe nas praias do Caribe.</p>
+                        <div class="tags"><span>7 dias</span><span>Praia</span></div>
+                        <button>Saiba mais</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=500" alt="Londres">
+                    <div class="card-info">
+                        <div class="card-topo">
+                            <h3>Londres, Inglaterra</h3>
+                            <span class="preco">R$ 5.300</span>
+                        </div>
+                        <p>Descubra os encantos de Londres.</p>
+                        <div class="tags"><span>6 dias</span><span>Cidade</span></div>
+                        <button>Saiba mais</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=500" alt="Nova York">
+                    <div class="card-info">
+                        <div class="card-topo">
+                            <h3>Nova York, EUA</h3>
+                            <span class="preco">R$ 5.800</span>
+                        </div>
+                        <p>Visite a cidade que nunca dorme.</p>
+                        <div class="tags"><span>8 dias</span><span>Cidade</span></div>
+                        <button>Saiba mais</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=500" alt="Dubai">
+                    <div class="card-info">
+                        <div class="card-topo">
+                            <h3>Dubai, Emirados Árabes</h3>
+                            <span class="preco">R$ 6.500</span>
+                        </div>
+                        <p>Descubra uma cidade moderna e luxuosa.</p>
+                        <div class="tags"><span>7 dias</span><span>Luxo</span></div>
+                        <button>Saiba mais</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <p class="dica">Arraste para o lado para ver mais destinos →</p>
+        </section>
+
+        <!-- ========== SOBRE ========== -->
+        <section id="sobre" class="sobre">
+            <div class="sobre-topo">
+                <span class="etiqueta">SOBRE NÓS</span>
+                <p>
+                    Viajar é mais do que chegar a um destino — é uma jornada.
+                    Das praias às grandes cidades, cada experiência te aproxima
+                    de novas culturas, sabores e pessoas.
+                </p>
+            </div>
+
+            <div class="sobre-cards">
+
+                <!-- card escuro -->
+                <div class="bloco escuro">
+                    <p>
+                        Viagens feitas para você: vá no seu ritmo, descubra lugares
+                        escondidos e conheça o mundo além do roteiro comum —
+                        <strong>autêntico, pessoal e inesquecível.</strong>
+                    </p>
+                    <button>Sob medida</button>
+                </div>
+
+                <!-- card com foto -->
+                <div class="bloco foto">
+                    <span class="etiqueta-vidro">Feito para você</span>
+                </div>
+
+                <!-- card claro com números -->
+                <div class="bloco claro">
+                    <span class="numero">8</span>
+                    <span class="subtitulo">Destinos incríveis</span>
+                    <p>Roteiros escolhidos com cuidado para você aproveitar cada lugar.</p>
+
+                    <div class="barra-linha">
+                        <span>Praia</span>
+                        <div class="pontos" style="width: 40%"></div>
+                    </div>
+                    <div class="barra-linha">
+                        <span>Cultura</span>
+                        <div class="pontos" style="width: 55%"></div>
+                    </div>
+                    <div class="barra-linha">
+                        <span>Cidade</span>
+                        <div class="pontos" style="width: 70%"></div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ========== NÚMEROS ========== -->
+        <section class="numeros">
+            <div>
+                <strong>8</strong>
+                <span>Destinos</span>
+            </div>
+            <div>
+                <strong>500+</strong>
+                <span>Viajantes felizes</span>
+            </div>
+            <div>
+                <strong>5</strong>
+                <span>Continentes</span>
+            </div>
+            <div>
+                <strong>365 dias</strong>
+                <span>Para viajar</span>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>

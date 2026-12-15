@@ -1,0 +1,437 @@
+/* ===========================================
+   CSS do site Explore Viagens (index2.html)
+   =========================================== */
+
+/* zera margens e faz o tamanho incluir a borda */
+* {                                   /* o * vale para TODOS os elementos da página */
+    margin: 0;                        /* tira o espaço de fora que o navegador coloca sozinho */
+    padding: 0;                       /* tira o espaço de dentro que o navegador coloca sozinho */
+    box-sizing: border-box;           /* a largura passa a incluir padding e borda (fica mais fácil calcular) */
+}
+
+body {                                /* o corpo da página inteira */
+    font-family: 'Inter', sans-serif; /* fonte do texto: Inter (se não carregar, usa uma sem serifa) */
+    color: #111111;                   /* cor do texto: quase preto */
+    background-color: #ffffff;        /* cor do fundo: branco */
+}
+
+a {                                   /* todos os links */
+    color: inherit;                   /* o link usa a mesma cor do texto em volta (não fica azul) */
+    text-decoration: none;            /* tira o sublinhado do link */
+}
+
+/* palavras em itálico com fonte serifada (igual à referência) */
+em {                                  /* a tag <em> (as palavras em destaque) */
+    font-family: 'DM Serif Display', serif; /* usa a fonte serifada DM Serif Display */
+    font-style: italic;               /* deixa em itálico (inclinada) */
+    font-weight: 400;                 /* espessura normal da letra */
+}
+
+button {                              /* todos os botões */
+    font-family: inherit;             /* o botão usa a mesma fonte da página */
+    cursor: pointer;                  /* o mouse vira "mãozinha" em cima do botão */
+}
+
+/* etiqueta cinza arredondada ("SUA JORNADA", "SOBRE NÓS") */
+.etiqueta {                           /* elementos com class="etiqueta" */
+    display: inline-block;            /* fica do tamanho do texto, mas aceita padding como uma caixa */
+    background-color: #f1f1f3;        /* fundo cinza bem claro */
+    padding: 8px 20px;                /* espaço de dentro: 8px em cima/embaixo, 20px nos lados */
+    border-radius: 50px;              /* cantos bem arredondados (formato de pílula) */
+    font-size: 11px;                  /* tamanho da letra pequeno */
+    font-weight: 600;                 /* letra mais grossa (semi-negrito) */
+    letter-spacing: 1px;              /* espaço extra entre as letras */
+}
+
+/* ========== HERO (topo com foto) ========== */
+.hero {                               /* o topo da página com a foto grande */
+    min-height: 100vh;                /* altura mínima = tela inteira (100% da altura da janela) */
+    /* foto de montanha + um escurecido embaixo para o texto aparecer */
+    background:                       /* fundo com duas camadas, uma em cima da outra: */
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.55)), /* 1) degradê preto transparente, mais escuro embaixo */
+        url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1600") center / cover; /* 2) a foto, centralizada e cobrindo tudo */
+    background-color: #2c3e66;        /* cor reserva (azul) se a foto não carregar */
+    color: #ffffff;                   /* texto branco */
+    display: flex;                    /* ativa o flexbox para organizar o que tem dentro */
+    flex-direction: column;           /* organiza os filhos um embaixo do outro (em coluna) */
+    padding: 24px 40px;               /* espaço de dentro: 24px em cima/embaixo, 40px nos lados */
+}
+
+.menu {                               /* a barra de menu (nav) */
+    display: flex;                    /* coloca logo, links e "Entrar" lado a lado */
+    align-items: center;              /* alinha tudo pelo meio, na vertical */
+    justify-content: space-between;   /* joga um item para cada ponta e o do meio fica no centro */
+}
+
+.logo {                               /* o nome "Explore Viagens" no menu */
+    font-weight: 600;                 /* letra mais grossa */
+}
+
+.menu ul {                            /* a lista de links do menu */
+    display: flex;                    /* coloca os links lado a lado */
+    gap: 32px;                        /* espaço de 32px entre um link e outro */
+    list-style: none;                 /* tira as bolinhas da lista */
+    font-size: 14px;                  /* tamanho da letra */
+}
+
+.menu ul a:hover {                    /* link do menu quando o mouse passa em cima */
+    opacity: 0.7;                     /* fica um pouco transparente (70%) */
+}
+
+.entrar {                             /* o link "Entrar" */
+    display: flex;                    /* coloca a bolinha da seta e o texto lado a lado */
+    align-items: center;              /* alinha os dois pelo meio, na vertical */
+    gap: 10px;                        /* espaço entre a bolinha e o texto */
+    font-size: 14px;                  /* tamanho da letra */
+}
+
+.circulo {                            /* a bolinha com a seta → */
+    width: 32px;                      /* largura */
+    height: 32px;                     /* altura (igual à largura para ficar redondo) */
+    border: 1px solid #ffffff;        /* borda fina branca */
+    border-radius: 50%;               /* 50% de arredondamento = círculo */
+    display: flex;                    /* ativa o flexbox para centralizar a seta */
+    align-items: center;              /* centraliza a seta na vertical */
+    justify-content: center;          /* centraliza a seta na horizontal */
+}
+
+.hero-texto {                         /* a área com título, parágrafo e botão */
+    flex: 1;                          /* ocupa todo o espaço que sobra no hero */
+    display: flex;                    /* ativa o flexbox */
+    flex-direction: column;           /* um embaixo do outro */
+    align-items: center;              /* centraliza tudo na horizontal */
+    justify-content: space-between;   /* título lá em cima, botão lá embaixo */
+    text-align: center;               /* centraliza o texto */
+    padding: 60px 0 40px;             /* espaço: 60px em cima, 0 nos lados, 40px embaixo */
+}
+
+.hero h1 {                            /* o título grande do topo */
+    font-size: 60px;                  /* tamanho grande da letra */
+    font-weight: 500;                 /* espessura média */
+    line-height: 1.1;                 /* linhas mais juntinhas */
+    letter-spacing: -1px;             /* letras um pouco mais próximas */
+}
+
+.hero p {                             /* o parágrafo do topo */
+    max-width: 480px;                 /* largura máxima, para o texto não ficar muito comprido */
+    margin-top: auto;                 /* empurra o parágrafo para baixo, perto do botão */
+    margin-bottom: 24px;              /* espaço entre o parágrafo e o botão */
+    font-size: 15px;                  /* tamanho da letra */
+    line-height: 1.6;                 /* espaço entre as linhas, para ler melhor */
+}
+
+.botao-branco {                       /* o botão "Monte sua viagem" */
+    background-color: #ffffff;        /* fundo branco */
+    color: #111111;                   /* texto quase preto */
+    padding: 14px 48px;               /* espaço de dentro: 14px em cima/embaixo, 48px nos lados */
+    border-radius: 50px;              /* formato de pílula */
+    font-weight: 500;                 /* espessura média */
+}
+
+.botao-branco:hover {                 /* o botão quando o mouse passa em cima */
+    background-color: #e8e8e8;        /* fundo fica cinza claro */
+}
+
+/* ========== DESTINOS ========== */
+.destinos {                           /* a seção dos destinos */
+    padding: 80px 0 60px;             /* espaço: 80px em cima, 0 nos lados, 60px embaixo */
+    text-align: center;               /* centraliza o texto */
+}
+
+.destinos h2 {                        /* o título "Descubra nossos destinos..." */
+    font-size: 52px;                  /* tamanho grande da letra */
+    font-weight: 500;                 /* espessura média */
+    line-height: 1.15;                /* linhas mais juntinhas */
+    letter-spacing: -1px;             /* letras um pouco mais próximas */
+    max-width: 650px;                 /* largura máxima (faz o título quebrar em 2 linhas) */
+    margin: 24px auto 48px;           /* 24px em cima, centralizado nos lados (auto), 48px embaixo */
+}
+
+/* fila de cards lado a lado, que dá para arrastar para o lado */
+.cards {                              /* a caixa que segura todos os cards */
+    display: flex;                    /* coloca os cards lado a lado */
+    align-items: center;              /* alinha os cards pelo meio (o maior fica centralizado) */
+    gap: 20px;                        /* espaço entre um card e outro */
+    overflow-x: auto;                 /* se não couber, cria rolagem para o lado */
+    padding: 20px 40px;               /* espaço de dentro (deixa a sombra aparecer) */
+    scroll-snap-type: x mandatory;    /* ao rolar, o card "encaixa" no lugar certo */
+}
+
+.card {                               /* cada card de destino */
+    position: relative;               /* serve de referência para posicionar a foto e o texto dentro */
+    flex-shrink: 0;                   /* não deixa o card encolher */
+    width: 250px;                     /* largura do card */
+    height: 340px;                    /* altura do card */
+    border-radius: 20px;              /* cantos arredondados */
+    overflow: hidden;                 /* corta o que passar das bordas (a foto fica arredondada) */
+    scroll-snap-align: center;        /* ao rolar, o card encaixa pelo centro */
+    text-align: left;                 /* texto alinhado à esquerda */
+    color: #ffffff;                   /* texto branco */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15); /* sombra suave embaixo do card */
+}
+
+/* card do meio, maior */
+.card.destaque {                      /* card que tem as classes "card" E "destaque" */
+    width: 300px;                     /* mais largo que os outros */
+    height: 400px;                    /* mais alto que os outros */
+}
+
+/* a foto ocupa o card inteiro */
+.card img {                           /* a foto dentro do card */
+    position: absolute;               /* fica solta, posicionada dentro do card */
+    width: 100%;                      /* ocupa toda a largura do card */
+    height: 100%;                     /* ocupa toda a altura do card */
+    object-fit: cover;                /* preenche tudo sem esticar a foto (corta as sobras) */
+}
+
+/* parte de baixo do card, com fundo escurecido para ler o texto */
+.card-info {                          /* a área de texto do card */
+    position: absolute;               /* fica solta, por cima da foto */
+    bottom: 0;                        /* grudada embaixo */
+    left: 0;                          /* encostada na esquerda */
+    right: 0;                         /* encostada na direita */
+    padding: 60px 12px 12px;          /* 60px em cima (espaço do degradê), 12px nos lados e embaixo */
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent); /* degradê preto embaixo que some para cima */
+}
+
+.card-topo {                          /* linha com o nome do destino e o preço */
+    display: flex;                    /* nome e preço lado a lado */
+    justify-content: space-between;   /* nome na esquerda, preço na direita */
+    align-items: center;              /* alinha os dois pelo meio */
+    gap: 8px;                         /* espaço mínimo entre os dois */
+}
+
+.card h3 {                            /* o nome do destino */
+    font-size: 17px;                  /* tamanho da letra */
+    font-weight: 500;                 /* espessura média */
+}
+
+.preco {                              /* a bolinha preta com o preço */
+    background-color: #111111;        /* fundo quase preto */
+    padding: 4px 10px;                /* espaço de dentro */
+    border-radius: 50px;              /* formato de pílula */
+    font-size: 11px;                  /* letra pequena */
+    white-space: nowrap;              /* não deixa o preço quebrar em duas linhas */
+}
+
+.card p {                             /* a descrição do card */
+    font-size: 12px;                  /* letra pequena */
+    margin: 8px 0;                    /* 8px em cima e embaixo */
+    opacity: 0.9;                     /* um pouco transparente (90%) */
+}
+
+.tags {                               /* a linha das tags ("7 dias", "Praia") */
+    display: flex;                    /* tags lado a lado */
+    gap: 6px;                         /* espaço entre as tags */
+    margin-bottom: 12px;              /* espaço entre as tags e o botão */
+}
+
+.tags span {                          /* cada tag */
+    background-color: rgba(255, 255, 255, 0.2); /* fundo branco 20% transparente */
+    padding: 4px 10px;                /* espaço de dentro */
+    border-radius: 50px;              /* formato de pílula */
+    font-size: 11px;                  /* letra pequena */
+}
+
+.card button {                        /* o botão "Saiba mais" do card */
+    width: 100%;                      /* ocupa toda a largura do card */
+    padding: 12px;                    /* espaço de dentro */
+    border: none;                     /* tira a borda padrão do botão */
+    border-radius: 12px;              /* cantos arredondados */
+    background-color: #ffffff;        /* fundo branco */
+    color: #111111;                   /* texto quase preto */
+    font-weight: 500;                 /* espessura média */
+}
+
+.card button:hover {                  /* botão do card com o mouse em cima */
+    background-color: #e8e8e8;        /* fundo fica cinza claro */
+}
+
+.dica {                               /* o texto "Arraste para o lado..." */
+    margin-top: 24px;                 /* espaço em cima */
+    font-size: 14px;                  /* tamanho da letra */
+    color: #666666;                   /* cinza médio */
+}
+
+/* ========== SOBRE ========== */
+.sobre {                              /* a seção "Sobre nós" */
+    padding: 60px 40px;               /* espaço: 60px em cima/embaixo, 40px nos lados */
+    max-width: 1200px;                /* largura máxima da seção */
+    margin: 0 auto;                   /* centraliza a seção na página */
+}
+
+.sobre-topo {                         /* a linha com a etiqueta e o parágrafo */
+    display: flex;                    /* etiqueta e parágrafo lado a lado */
+    justify-content: space-between;   /* etiqueta na esquerda, parágrafo na direita */
+    align-items: flex-start;          /* alinha os dois pelo topo */
+    gap: 40px;                        /* espaço entre os dois */
+    margin-bottom: 40px;              /* espaço até os blocos de baixo */
+}
+
+.sobre-topo p {                       /* o parágrafo do "Sobre nós" */
+    max-width: 480px;                 /* largura máxima */
+    font-size: 18px;                  /* tamanho da letra */
+    line-height: 1.5;                 /* espaço entre as linhas */
+}
+
+/* 3 blocos lado a lado */
+.sobre-cards {                        /* a caixa que segura os 3 blocos */
+    display: grid;                    /* ativa a grade (grid) */
+    grid-template-columns: repeat(3, 1fr); /* 3 colunas do mesmo tamanho */
+    gap: 20px;                        /* espaço entre os blocos */
+}
+
+.bloco {                              /* cada um dos 3 blocos */
+    border-radius: 24px;              /* cantos arredondados */
+    padding: 28px;                    /* espaço de dentro */
+    min-height: 320px;                /* altura mínima */
+}
+
+.bloco.escuro {                       /* o bloco escuro (primeiro) */
+    background-color: #0d1220;        /* fundo azul-marinho bem escuro */
+    color: #ffffff;                   /* texto branco */
+    display: flex;                    /* ativa o flexbox */
+    flex-direction: column;           /* texto e botão um embaixo do outro */
+    justify-content: space-between;   /* texto em cima, botão embaixo */
+}
+
+.bloco.escuro p {                     /* o texto do bloco escuro */
+    font-size: 17px;                  /* tamanho da letra */
+    line-height: 1.5;                 /* espaço entre as linhas */
+}
+
+.bloco.escuro button {                /* o botão "Sob medida" */
+    padding: 14px;                    /* espaço de dentro */
+    border: none;                     /* tira a borda padrão */
+    border-radius: 50px;              /* formato de pílula */
+    background-color: #2a3040;        /* fundo cinza-azulado escuro */
+    color: #ffffff;                   /* texto branco */
+    font-size: 15px;                  /* tamanho da letra */
+}
+
+.bloco.escuro button:hover {          /* botão "Sob medida" com o mouse em cima */
+    background-color: #3a4256;        /* fundo fica um pouco mais claro */
+}
+
+.bloco.foto {                         /* o bloco com a foto (do meio) */
+    background:                       /* fundo: */
+        url("https://images.unsplash.com/photo-1501555088652-021faa106b9b?w=700") center / cover; /* foto centralizada cobrindo o bloco todo */
+    background-color: #6b7a90;        /* cor reserva se a foto não carregar */
+    display: flex;                    /* ativa o flexbox */
+    justify-content: center;          /* centraliza a etiqueta na horizontal */
+    align-items: flex-start;          /* deixa a etiqueta lá em cima */
+}
+
+/* etiqueta com efeito de vidro em cima da foto */
+.etiqueta-vidro {                     /* a etiqueta "Feito para você" */
+    width: 100%;                      /* ocupa toda a largura do bloco */
+    text-align: center;               /* texto centralizado */
+    padding: 12px;                    /* espaço de dentro */
+    border-radius: 50px;              /* formato de pílula */
+    background-color: rgba(255, 255, 255, 0.3); /* fundo branco 30% transparente */
+    backdrop-filter: blur(8px);       /* desfoca o que está atrás (efeito de vidro fosco) */
+    color: #ffffff;                   /* texto branco */
+    font-weight: 500;                 /* espessura média */
+}
+
+.bloco.claro {                        /* o bloco claro com números (último) */
+    background-color: #f1f1f3;        /* fundo cinza bem claro */
+}
+
+.numero {                             /* o número grande "8" */
+    display: block;                   /* ocupa a linha inteira (o próximo vai para baixo) */
+    font-size: 40px;                  /* letra grande */
+    font-weight: 500;                 /* espessura média */
+}
+
+.subtitulo {                          /* o texto "Destinos incríveis" */
+    display: block;                   /* ocupa a linha inteira */
+    font-size: 13px;                  /* letra pequena */
+    margin-bottom: 12px;              /* espaço embaixo */
+}
+
+.bloco.claro p {                      /* o texto do bloco claro */
+    font-size: 13px;                  /* letra pequena */
+    color: #666666;                   /* cinza médio */
+    line-height: 1.5;                 /* espaço entre as linhas */
+    margin-bottom: 24px;              /* espaço até as barras */
+}
+
+.barra-linha {                        /* cada linha com nome + barra de bolinhas */
+    display: flex;                    /* nome e barra lado a lado */
+    align-items: center;              /* alinha pelo meio */
+    gap: 12px;                        /* espaço entre o nome e a barra */
+    margin-bottom: 12px;              /* espaço até a próxima linha */
+    font-size: 13px;                  /* tamanho da letra */
+}
+
+.barra-linha span {                   /* o nome da barra ("Praia", "Cultura"...) */
+    width: 60px;                      /* largura fixa, para as barras começarem alinhadas */
+}
+
+/* barra feita de bolinhas azuis */
+.pontos {                             /* a barra de bolinhas (o tamanho vem do style="width" no HTML) */
+    height: 10px;                     /* altura da barra */
+    background-image: radial-gradient(circle, #2f6bff 4px, transparent 4.5px); /* desenha uma bolinha azul */
+    background-size: 14px 10px;       /* cada bolinha ocupa um quadradinho de 14x10px */
+    background-repeat: repeat-x;      /* repete a bolinha só na horizontal */
+}
+
+/* ========== NÚMEROS ========== */
+.numeros {                            /* a seção dos 4 números no final */
+    display: flex;                    /* números lado a lado */
+    justify-content: space-around;    /* espaço igual em volta de cada número */
+    flex-wrap: wrap;                  /* se não couber, passa para a linha de baixo */
+    gap: 30px;                        /* espaço mínimo entre eles */
+    padding: 60px 40px 80px;          /* espaço: 60px em cima, 40px nos lados, 80px embaixo */
+    text-align: center;               /* texto centralizado */
+}
+
+.numeros strong {                     /* o número grande ("500+") */
+    display: block;                   /* ocupa a linha inteira (a legenda vai para baixo) */
+    font-size: 40px;                  /* letra grande */
+    font-weight: 500;                 /* espessura média */
+    letter-spacing: -1px;             /* letras um pouco mais próximas */
+}
+
+.numeros span {                       /* a legenda embaixo do número */
+    font-size: 13px;                  /* letra pequena */
+    color: #666666;                   /* cinza médio */
+}
+
+/* ========== CELULAR (telas pequenas) ========== */
+@media (max-width: 768px) {           /* tudo aqui dentro só vale em telas de até 768px (celular) */
+    .hero {                           /* o topo */
+        padding: 20px;                /* espaço menor em volta */
+    }
+
+    .menu ul {                        /* os links do menu */
+        display: none;                /* esconde o menu no celular */
+    }
+
+    .hero h1 {                        /* o título do topo */
+        font-size: 36px;              /* letra menor para caber na tela */
+    }
+
+    .destinos h2 {                    /* o título dos destinos */
+        font-size: 34px;              /* letra menor */
+        padding: 0 20px;              /* espaço nos lados para não encostar na borda */
+    }
+
+    .sobre {                          /* a seção "Sobre nós" */
+        padding: 40px 20px;           /* espaço menor */
+    }
+
+    .sobre-topo {                     /* etiqueta + parágrafo */
+        flex-direction: column;       /* um embaixo do outro em vez de lado a lado */
+        gap: 16px;                    /* espaço menor entre eles */
+    }
+
+    .sobre-cards {                    /* os 3 blocos */
+        grid-template-columns: 1fr;   /* uma coluna só: um bloco embaixo do outro */
+    }
+
+    .numeros strong {                 /* os números grandes */
+        font-size: 30px;              /* letra menor */
+    }
+}

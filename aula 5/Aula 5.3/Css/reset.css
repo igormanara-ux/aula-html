@@ -1,0 +1,253 @@
+/* ===== Variáveis ===== */
+:root {
+  color-scheme: dark;
+
+  /* Cores */
+  --color-primary: #ff8c1a;
+  --color-primary-dark: #f26b00;
+  --color-primary-soft: rgba(255, 140, 26, 0.16);
+  --gradient-primary: linear-gradient(180deg, #ffa53d 0%, #f26b00 100%);
+  --gradient-glass-active: linear-gradient(180deg, rgba(255, 140, 26, 0.45), rgba(120, 60, 10, 0.55));
+  --color-bg: #0f0d0c;
+  --color-surface: rgba(255, 255, 255, 0.06);
+  --color-surface-hover: rgba(255, 255, 255, 0.1);
+  --color-surface-strong: rgba(26, 22, 19, 0.88);
+  --color-text: #f5f1ec;
+  --color-muted: #a39b93;
+  --color-border: rgba(255, 255, 255, 0.1);
+  --color-spicy: #e5383b;
+  --color-success: #3ccf7a;
+  --color-star: #ffc247;
+  --glass-blur: blur(18px) saturate(140%);
+
+  /* Tipografia */
+  --font-base: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.625rem;
+
+  /* Espaços */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  /* Raios e sombras */
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-full: 999px;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 8px 24px rgba(255, 140, 26, 0.35);
+
+  /* Safe areas (iPhone com notch / barra de gestos) */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+
+  /* Navegação inferior */
+  --nav-height: 68px;
+  --nav-offset: max(12px, var(--safe-bottom));
+
+  --transition: 0.2s ease;
+}
+
+/* ===== Reset ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: var(--font-base);
+  font-size: var(--fs-md);
+  line-height: 1.5;
+  color: var(--color-text);
+  background:
+    radial-gradient(circle at 15% 5%, rgba(255, 140, 26, 0.18), transparent 40%),
+    radial-gradient(circle at 90% 35%, rgba(170, 70, 15, 0.28), transparent 45%),
+    radial-gradient(circle at 30% 95%, rgba(120, 50, 10, 0.25), transparent 50%),
+    var(--color-bg);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.no-scroll {
+  overflow: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  -webkit-user-drag: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+fieldset {
+  border: none;
+  min-width: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+::placeholder {
+  color: var(--color-muted);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ===== Tipografia ===== */
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.price,
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ===== Layout base ===== */
+.app-shell {
+  width: 100%;
+  max-width: 1200px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
+  position: relative;
+}
+
+.screen {
+  padding:
+    calc(var(--space-4) + var(--safe-top))
+    var(--space-4)
+    calc(var(--nav-height) + var(--nav-offset) + var(--space-6));
+  animation: screen-in 0.25s ease;
+}
+
+@keyframes screen-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Utilidades compartilhadas ===== */
+
+/* Arrastar para rolar (mouse) */
+@media (hover: hover) {
+  [data-drag-scroll] {
+    cursor: grab;
+  }
+}
+
+[data-drag-scroll].is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none !important;
+  scroll-behavior: auto !important;
+  user-select: none;
+}
+
+/* Imagem indisponível: mostra o emoji da categoria */
+.is-fallback {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, rgba(255, 140, 26, 0.22), rgba(40, 30, 24, 0.9));
+}
+
+.is-fallback::after {
+  content: attr(data-emoji);
+  font-size: 2.75rem;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  top: calc(var(--space-4) + var(--safe-top));
+  max-width: calc(100% - 2 * var(--space-4));
+  padding: var(--space-3) var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-strong);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  color: var(--color-text);
+  font-size: var(--fs-sm);
+  text-align: center;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -20px);
+  transition: transform var(--transition), opacity var(--transition);
+  z-index: 300;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

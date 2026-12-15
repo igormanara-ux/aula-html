@@ -1,0 +1,18 @@
+/* fundo da página cinza claro */
+body{
+    background-color: #f0f0f0;
+}
+
+h1{
+    color:rgb(110, 110, 201);
+    text-align: center; /* centraliza o texto do h1 */
+}
+
+/* lista do menu lado a lado */
+nav ul{
+    display: flex;       /* coloca os itens um ao lado do outro */
+    justify-content: center;
+    gap: 20px;           /* espaço entre os itens */
+    list-style: none;    /* tira as bolinhas da lista */
+    padding: 0;
+}

@@ -1,0 +1,6 @@
+.escolhido {
+  background: #E8C77A;
+  color: #141414;
+  font-weight: 700;
+}
+#lista-servicos li { cursor: pointer; padding: 8px; }

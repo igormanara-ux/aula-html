@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0f0d0c">
+  <meta name="description" content="Good Food — cardápio digital: escolha, personalize e peça pelo WhatsApp.">
+  <title>Good Food | Cardápio Digital</title>
+  <link rel="stylesheet" href="../Css/reset.css">
+  <link rel="stylesheet" href="../Css/home.css">
+  <link rel="stylesheet" href="../Css/detail.css">
+</head>
+<body data-screen="home">
+  <div class="app-shell">
+
+    <!-- ================= HOME ================= -->
+    <main id="home-screen" class="screen">
+      <header class="home-header">
+        <div>
+          <p class="greeting">Olá! Bem-vindo 👋</p>
+          <h1 class="headline">Good Food<br><span>Good Mood!</span></h1>
+        </div>
+        <span class="header-logo" aria-hidden="true">🍽️</span>
+      </header>
+
+      <section class="filters" aria-label="Filtros do cardápio">
+        <label class="search" for="search-input">
+          <span class="visually-hidden">Buscar pratos</span>
+          <span class="search__icon" aria-hidden="true">🔍</span>
+          <input id="search-input" class="search__input" type="search" placeholder="Busque sua comida favorita" autocomplete="off">
+        </label>
+
+        <div class="carousel">
+          <button id="cat-prev" class="carousel__btn" type="button" aria-label="Categorias anteriores">‹</button>
+          <nav id="category-list" class="categories" aria-label="Categorias" data-drag-scroll></nav>
+          <button id="cat-next" class="carousel__btn" type="button" aria-label="Próximas categorias">›</button>
+        </div>
+
+        <label class="spicy-toggle">
+          <input id="spicy-filter" type="checkbox">
+          <span class="spicy-toggle__track" aria-hidden="true"></span>
+          <span>Apenas picantes 🌶️</span>
+        </label>
+      </section>
+
+      <section id="promo" class="promo" aria-labelledby="promo-title">
+        <div class="promo__content">
+          <p class="promo__tag">🔥 Mais pedido da casa</p>
+          <h2 id="promo-title" class="promo__title">Spicy Chicken <span>Burger</span></h2>
+          <p class="promo__text">Crocante, apimentado e montado na hora.</p>
+          <button class="promo__btn" type="button" data-open="2">Pedir agora</button>
+        </div>
+        <div class="promo__art" aria-hidden="true">
+          <span class="promo__art-main">🍔</span>
+          <span class="promo__art-side">🍟</span>
+          <span class="promo__art-drink">🥤</span>
+        </div>
+      </section>
+
+      <div id="menu-sections" class="menu-sections" aria-live="polite"></div>
+    </main>
+
+    <!-- ================= DETALHES ================= -->
+    <section id="detail-screen" class="screen" aria-labelledby="detail-name" hidden>
+      <div class="detail-layout">
+        <header class="detail-hero">
+          <button id="back-btn" class="icon-btn icon-btn--left" type="button" aria-label="Voltar ao cardápio">←</button>
+          <button id="detail-fav" class="icon-btn icon-btn--right fav-toggle" type="button" aria-pressed="false" aria-label="Adicionar aos favoritos">♥</button>
+          <div id="detail-media" class="detail-media">
+            <img id="detail-img" src="" alt="" draggable="false">
+          </div>
+        </header>
+
+        <div class="detail-body">
+          <div class="detail-info">
+            <div class="detail-tags">
+              <span id="detail-category" class="detail-category"></span>
+              <span id="detail-spicy" class="tag-spicy" hidden>🌶️ Picante</span>
+            </div>
+            <div class="detail-title-row">
+              <h2 id="detail-name" class="detail-name" tabindex="-1"></h2>
+              <strong id="detail-price" class="detail-price"></strong>
+            </div>
+            <p class="detail-rating">
+              <span aria-hidden="true">⭐</span>
+              <strong id="detail-rating-value"></strong>
+              <span id="detail-rating-count"></span>
+            </p>
+            <p id="detail-desc" class="detail-desc"></p>
+          </div>
+
+          <h3 class="detail-section-title">Personalize</h3>
+
+          <fieldset id="size-group" class="option-group">
+            <legend class="option-group__title">Tamanho <span class="option-group__hint">obrigatório</span></legend>
+            <div id="size-options" class="size-options"></div>
+          </fieldset>
+
+          <fieldset id="addon-group" class="option-group">
+            <legend class="option-group__title">Adicionais <span class="option-group__hint">opcional</span></legend>
+            <div id="addon-options" class="extra-options"></div>
+          </fieldset>
+
+          <div class="option-group">
+            <label for="detail-notes" class="option-group__title">Observações</label>
+            <textarea id="detail-notes" class="detail-notes" rows="3" maxlength="140" placeholder="Ex.: sem cebola, ponto da carne..."></textarea>
+          </div>
+
+          <footer class="detail-footer">
+            <div class="qty" role="group" aria-label="Quantidade">
+              <button id="qty-minus" class="qty__btn" type="button" aria-label="Diminuir quantidade">−</button>
+              <span id="qty-value" class="qty__value" aria-live="polite">1</span>
+              <button id="qty-plus" class="qty__btn" type="button" aria-label="Aumentar quantidade">+</button>
+            </div>
+            <button id="add-to-cart" class="btn-primary" type="button">
+              <span>Adicionar ao carrinho</span>
+              <strong id="detail-total"></strong>
+            </button>
+          </footer>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= NAVEGAÇÃO INFERIOR ================= -->
+    <nav class="bottom-nav" aria-label="Navegação principal">
+      <button class="nav-item is-active" type="button" data-nav="home">
+        <span class="nav-item__icon" aria-hidden="true">🏠</span>
+        <span>Início</span>
+      </button>
+      <button class="nav-item" type="button" data-nav="offers">
+        <span class="nav-item__icon" aria-hidden="true">🏷️</span>
+        <span>Ofertas</span>
+      </button>
+      <button class="nav-item" type="button" data-nav="cart" aria-haspopup="dialog" aria-controls="cart-modal">
+        <span class="nav-item__icon" aria-hidden="true">🛍️</span>
+        <span>Pedidos</span>
+        <span id="cart-badge" class="nav-badge" hidden>0</span>
+      </button>
+      <button class="nav-item" type="button" data-nav="favorites">
+        <span class="nav-item__icon" aria-hidden="true">❤️</span>
+        <span>Favoritos</span>
+      </button>
+    </nav>
+
+    <!-- ================= MODAL DO CARRINHO ================= -->
+    <div id="cart-modal" class="cart-modal" role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>
+      <div class="cart-modal__backdrop" data-close-cart></div>
+      <div class="cart-sheet">
+        <span class="cart-sheet__handle" aria-hidden="true"></span>
+        <header class="cart-sheet__head">
+          <h2 id="cart-title" class="cart-sheet__title">Seu pedido</h2>
+          <button id="cart-close" class="cart-sheet__close" type="button" aria-label="Fechar pedido" data-close-cart>✕</button>
+        </header>
+
+        <div id="cart-empty" class="cart-empty">
+          <span class="cart-empty__icon" aria-hidden="true">🛍️</span>
+          <p class="cart-empty__title">Seu carrinho está vazio</p>
+          <p class="cart-empty__text">Escolha um prato e toque em “+” para adicionar.</p>
+          <button class="btn-secondary" type="button" data-close-cart>Ver cardápio</button>
+        </div>
+
+        <ul id="cart-list" class="cart-list"></ul>
+
+        <div id="cart-summary" class="cart-summary">
+          <div class="delivery-progress">
+            <p id="delivery-hint" class="delivery-progress__text"></p>
+            <div class="delivery-progress__track"><span id="delivery-bar" class="delivery-progress__bar"></span></div>
+          </div>
+          <dl class="summary-rows">
+            <div class="summary-row"><dt>Subtotal</dt><dd id="cart-subtotal"></dd></div>
+            <div class="summary-row"><dt>Taxa de entrega</dt><dd id="cart-fee"></dd></div>
+            <div class="summary-row summary-row--total"><dt>Total</dt><dd id="cart-total"></dd></div>
+          </dl>
+          <button id="checkout-btn" class="btn-primary btn-primary--block" type="button">
+            <span>Finalizar pelo WhatsApp</span>
+            <span aria-hidden="true">💬</span>
+          </button>
+          <button id="clear-cart" class="link-btn link-btn--muted" type="button">Esvaziar carrinho</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="../Java/data.js"></script>
+  <script src="../Java/app.js"></script>
+</body>
+</html>
